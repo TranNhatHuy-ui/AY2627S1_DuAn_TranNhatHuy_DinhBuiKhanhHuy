@@ -1,0 +1,10 @@
+chess        minae=20  eager | total     553 ->     322 ms (1.72x) | EAECS   87.8 ->    6.9 ms | heap 81->63 MB | identical results: True
+chess        minae=20  off   | total     447 ->     303 ms (1.48x) | EAECS    0.0 ->    0.0 ms | heap 81->98 MB | identical results: True
+mushroom     minae=5   eager | total     951 ->     533 ms (1.78x) | EAECS  232.6 ->   22.8 ms | heap 84->98 MB | identical results: True
+mushroom     minae=5   off   | total    1057 ->     591 ms (1.79x) | EAECS    0.0 ->    0.0 ms | heap 90->78 MB | identical results: True
+foodmart     minae=1   eager | total     143 ->     110 ms (1.30x) | EAECS   11.5 ->    3.1 ms | heap 8->8 MB | identical results: True
+foodmart     minae=1   off   | total     231 ->     207 ms (1.12x) | EAECS    0.0 ->    0.0 ms | heap 24->15 MB | identical results: True
+accidents10  minae=40  eager | total    2200 ->    1058 ms (2.08x) | EAECS  650.2 ->   71.1 ms | heap 228->210 MB | identical results: True
+accidents10  minae=40  off   | total    1598 ->    1035 ms (1.54x) | EAECS    0.0 ->    0.0 ms | heap 208->223 MB | identical results: True
+accidents10  minae=20  eager | total    6288 ->    2544 ms (2.47x) | EAECS  717.9 ->  101.8 ms | heap 285->315 MB | identical results: True
+accidents10  minae=20  off   | total    6485 ->    2614 ms (2.48x) | EAECS    0.0 ->    0.0 ms | heap 315->286 MB | identical results: True

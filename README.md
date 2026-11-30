@@ -17,7 +17,7 @@ python python/run_all.py --mode smoke --out results_smoke  # tiny run of every e
 python python/analyze.py results_smoke/results.csv         # tables.md and fig_*.png appear in results_smoke/
 ```
 
-3. To build the tables and figures of the run we report: `python python/analyze.py results_1800/results.csv` (writes `tables.md` and `fig_*.png` next to the CSV; see section 7).
+3. To rebuild the tables and figures of the run reported in the project report: `python python/analyze.py results_900/results.csv` (writes `tables.md` and `fig_*.png` next to the CSV; see section 7).
 
 On Linux/macOS use `python3`. Always give `--out` a new folder for test runs: without `--out` results are appended to `results/`.
 If you copy this folder instead of cloning it, delete the `out/` folder first (compiled classes from another Java version cause `UnsupportedClassVersionError`; it is recompiled automatically).
@@ -62,7 +62,7 @@ python python/run_all.py --mode full --heap 8192 --timeout 1800 --axes all --out
 python python/analyze.py results_1800/results.csv
 ```
 
-Use a new output directory such as `results_1800` to keep new results separate from the bundled, older results. `--timeout 1800` is a limit of **1,800 seconds for each experiment run**, not for the entire suite. Running every axis may take many hours.
+Use a new output directory such as `results_1800` to keep new results separate from the bundled results. `--timeout 1800` is a limit of **1,800 seconds for each experiment run**, not for the entire suite. Running every axis may take many hours.
 
 The runner appends one row per finished run to `results.csv` in the output directory. **Re-running the same command resumes**: runs that already have a row (including timed-out ones) are skipped, so `Ctrl+C` is safe. To retry a timed-out run, delete its row from the CSV first; for a completely clean run use a new `--out` folder.
 
@@ -139,15 +139,19 @@ For the lazy-EAECS comparison, `FULL` and `FULL_LAZY` are expected to produce th
 ```text
 src/       AlgoHAEI (authors' MAEI plus switches), Element, UtilityList,
            AlgoHAEIMiner, RunOne, ExperimentBase, and Exp*.java
-python/    run_all.py, analyze.py, validate.py, generate_stock.py
+python/    run_all.py, analyze.py, validate.py
 data/      chess, mushroom, foodmart, accidents, and data/README.md
-results/   results.csv, efficiency.csv, system_info.txt, validation.txt,
-           tables.md, and generated figures
+results_900/       the run reported in the project report: results.csv, efficiency.csv,
+           system_info.txt, validation.txt, tables.md, and generated figures
+results_1800/      supplementary rerun of the pruning axis only (1,800-second limit, Java 25)
+results_optimized/ full run of the optimized build on a second machine (not used in the report tables)
+results/validation.txt   validation of the current source against the authors' original
+benchmark/         original-vs-optimized comparison used for Table 2 of the report
 AlgoHAEI.functional.diff
-           Summary of changes to the authors' AlgoHAEI class
+           Summary of changes to the authors' AlgoHAEI class (before the optimizations of section 6)
 ```
 
-Place the report file in the repository root. The exact files present in a results directory depend on which experiments and analysis steps have been run.
+The project report is submitted separately. The exact files present in a results directory depend on which experiments and analysis steps have been run.
 
 ## 6. Implementation changes
 
@@ -163,6 +167,11 @@ The adapted `AlgoHAEI.java` is intended to preserve the original implementation'
 | `maxTransactions` in both scans | Supports transaction-fraction scalability experiments. |
 | `lazyEAECS`, `lazyAllows()`, `lazyPairValue()`, `eaecsAllows()` | Computes EAECS pair values on demand from AE-Lists and caches them. |
 | Separate EAECS accumulation loop and `eaecsNanos` | Measures EAECS computation time and reports `eaecs_ms`, without intending to change computed values. |
+| Triangular-array EAECS (`eaecsArr`) | Stores EAECS pair values in an array indexed by item rank instead of a nested hash map; falls back to the hash map above 4,000 surviving items. |
+| Merge join in `construct` | Joins two AE-Lists with moving pointers over tid-sorted lists instead of searching the other list for each element. |
+| Manual integer parser | Parses input lines without string splitting. |
+
+The three optimizations in the last rows do not change pruning rules or bounds; the benchmark in section 7 checks that itemsets and join counts are identical to the version before them. The `lazyEAECS` code was explored but is not evaluated in the report.
 
 The item-order tie-break is important because ordering is applied in three separate sorts. Equal keys must be resolved consistently to avoid invalid ordering behavior. In Foodmart, 86 of 1,559 items share an investment value; before the tie-break fix, one itemset with efficiency 6.99 was lost. The authors' `aeub` order does not tie in the same way.
 
@@ -170,7 +179,22 @@ The item-order tie-break is important because ordering is applied in three separ
 
 See `data/README.md` for dataset sources and how stock files were generated. `*_DBUtility.txt` uses the SPMF utility-file format; stock files store item investment values `inv(i)`, following the authors' code.
 
-The bundled results are from an earlier run on Windows 10 with an Intel Core i5-6400 (4 cores), 16 GB RAM, OpenJDK 21 (Temurin), an 8 GB heap, three repetitions (one for Accidents), and a 900-second per-run limit. Refer to `results/system_info.txt` for the recorded environment. `results_1800/` holds the newer run with a 1,800-second limit (use its `system_info.txt`, tables and figures when reporting results); `results/` is the earlier 900-second run. Keep them separate.
+The results reported in the project report are in `results_900/`: Windows 10, Intel Core i5-6400 (4 cores), 16 GB RAM, OpenJDK 21 (Temurin), an 8 GB heap, three repetitions (one for Accidents), and a 900-second per-run limit (`results_900/system_info.txt`). Four Accidents runs at minae=100 timed out in that run.
+
+Two further result folders are supplementary and not used for the report tables: `results_1800/` is a rerun of the pruning axis only with a 1,800-second limit under Java 25 (the four Accidents minae=100 runs that timed out at 900 seconds have no row there), and `results_optimized/` is a full run of the optimized build on an AMD Ryzen 7 7735HS (Java 25, 4 GB heap). Keep result folders separate and never compare their times directly, because the machines and Java versions differ.
+
+### Original vs optimized benchmark
+
+`benchmark/` compares the version before the optimizations (`benchmark/src_old/`) with the current `src/` on the same machine, with three repetitions and the median reported. Accidents is replaced by a 10% systematic sample (every 10th transaction) with thresholds divided by 10.
+
+```text
+javac -d classes_old benchmark/src_old/*.java
+javac -d classes_new src/*.java
+python -c "open('data/accidents10_DBUtility.txt','w').writelines(l for i,l in enumerate(open('data/accidents_DBUtility.txt')) if i%10==0)"
+python benchmark/bench_old_vs_new.py classes_old classes_new data
+```
+
+Every output line must end with `identical results: True`. `benchmark/bench_result.txt` holds the output used in the report (Intel Core i5-6400, 16 GB RAM, Java 25.0.5, 2.5 GB heap).
 
 ## 8. Credits and limitations
 

@@ -1,0 +1,42 @@
+Reference: the authors' unmodified AlgoHAEI.java (github.com/Nicco-zxw/MAEI, commit e284fc700817f1de59a9ff75de72607ab96934af).
+
+chess  minae=50   reference: 158 itemsets, 277 joins
+  FULL (default)           same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 277  <- must equal the authors' original exactly (itemsets, ae values AND join count)
+  FULL_LAZY (lazy EAECS)   same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 277
+  NO_EAECP                 same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 312
+  NO_MAEP                  same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 949
+  NEITHER                  same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 1167
+  order AEUB_DESC          same itemsets: YES   same ae values: YES (max relative difference 5.1e-16)   joins/scans: 820
+  order INVESTMENT_ASC     same itemsets: YES   same ae values: YES (max relative difference 1.7e-16)   joins/scans: 693
+  order RANDOM             same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 472
+  BFS                      same itemsets: YES   same ae values: YES (max relative difference 3.4e-16)   joins/scans: 277
+  HAEIMiner (memory)       same itemsets: YES   same ae values: YES (max relative difference 1.7e-16)   joins/scans: 8
+  HAEIMiner (disk scans)   same itemsets: YES   same ae values: YES (max relative difference 1.7e-16)   joins/scans: 8
+
+mushroom  minae=10   reference: 121 itemsets, 249 joins
+  FULL (default)           same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 249  <- must equal the authors' original exactly (itemsets, ae values AND join count)
+  FULL_LAZY (lazy EAECS)   same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 249
+  NO_EAECP                 same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 1065
+  NO_MAEP                  same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 482
+  NEITHER                  same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 2412
+  order AEUB_DESC          same itemsets: YES   same ae values: YES (max relative difference 6.6e-16)   joins/scans: 515
+  order INVESTMENT_ASC     same itemsets: YES   same ae values: YES (max relative difference 2.2e-16)   joins/scans: 442
+  order RANDOM             same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 422
+  BFS                      same itemsets: YES   same ae values: YES (max relative difference 4.4e-16)   joins/scans: 249
+  HAEIMiner (memory)       same itemsets: YES   same ae values: YES (max relative difference 6.6e-16)   joins/scans: 6
+  HAEIMiner (disk scans)   same itemsets: YES   same ae values: YES (max relative difference 6.6e-16)   joins/scans: 6
+
+foodmart  minae=5   reference: 592 itemsets, 688 joins
+  FULL (default)           same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 688  <- must equal the authors' original exactly (itemsets, ae values AND join count)
+  FULL_LAZY (lazy EAECS)   same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 688
+  NO_EAECP                 same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 47911
+  NO_MAEP                  same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 877
+  NEITHER                  same itemsets: YES   same ae values: YES (max relative difference 0.0e+00)   joins/scans: 125298
+  order AEUB_DESC          same itemsets: YES   same ae values: YES (max relative difference 1.1e-15)   joins/scans: 700
+  order INVESTMENT_ASC     same itemsets: YES   same ae values: YES (max relative difference 1.7e-15)   joins/scans: 690
+  order RANDOM             same itemsets: YES   same ae values: YES (max relative difference 2.6e-16)   joins/scans: 681
+  BFS                      same itemsets: YES   same ae values: YES (max relative difference 1.6e-15)   joins/scans: 688
+  HAEIMiner (memory)       same itemsets: YES   same ae values: YES (max relative difference 1.1e-15)   joins/scans: 5
+  HAEIMiner (disk scans)   same itemsets: YES   same ae values: YES (max relative difference 1.1e-15)   joins/scans: 5
+
+RESULT: ALL CHECKS PASSED

@@ -25,12 +25,12 @@ If you copy this folder instead of cloning it, delete the `out/` folder first (c
 ### Status of the experiments
 
 | Experiment | State |
-|---|---|
-| pruning, order, traversal, scalability | run with 3 repetitions (Accidents: 1), 1,800 s limit; 4 Accidents runs at `minae = 100` (NO_MAEP, NEITHER, HAEIMiner_mem, HAEIMiner_disk) are still missing |
+| --- | --- |
+| pruning, order, traversal, scalability | reported run in `results_900/`: 3 repetitions (Accidents: 1), 900 s limit; 4 Accidents runs at `minae = 100` (NO_MAEP, NEITHER, HAEIMiner_mem, HAEIMiner_disk) timed out |
+| pruning rerun with a longer limit | `results_1800/`: 1,800 s limit; the same 4 Accidents runs have no row |
 | efficiency (same itemsets in every variant) | run, without Accidents |
-| lazy EAECS | implemented and validated (same joins and itemsets as the original); full run on our machine pending |
-
-(Update this table when the remaining runs finish.)
+| lazy EAECS | implemented and validated (same joins and itemsets as the original); not evaluated in the report |
+| optimized build vs earlier build | `benchmark/` (see section 7) |
 
 ## 1. Requirements
 
